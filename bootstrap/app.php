@@ -5,7 +5,13 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 
-$app = Application::configure(basePath: dirname(__DIR__))
+$app = Application::configure(basePath: dirname(__DIR__));
+
+if (getenv('VERCEL')) {
+    $app->useStoragePath(getenv('LARAVEL_STORAGE_PATH') ?: '/tmp/storage');
+}
+
+$app = $app
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
@@ -18,10 +24,7 @@ $app = Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
-    })->create();
-
-if (getenv('VERCEL')) {
-    $app->useStoragePath(getenv('LARAVEL_STORAGE_PATH') ?: '/tmp/storage');
-}
+    })
+    ->create();
 
 return $app;

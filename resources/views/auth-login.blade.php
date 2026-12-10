@@ -42,6 +42,7 @@
                 @csrf
 
                 <div>
+                    <label for="username" class="sr-only">Username atau Email</label>
                     <input
                         type="text"
                         id="username"
@@ -50,17 +51,20 @@
                         placeholder="USERNAME"
                         required
                         autofocus
+                        autocomplete="username"
                         class="w-full px-4 py-3 rounded-lg bg-slate-100 text-slate-900 placeholder-slate-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400 transition"
                     >
                 </div>
 
                 <div>
+                    <label for="password" class="sr-only">Password</label>
                     <input
                         type="password"
                         id="password"
                         name="password"
                         placeholder="PASSWORD"
                         required
+                        autocomplete="current-password"
                         class="w-full px-4 py-3 rounded-lg bg-slate-100 text-slate-900 placeholder-slate-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400 transition"
                     >
                 </div>
