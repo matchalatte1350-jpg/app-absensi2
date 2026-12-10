@@ -9,7 +9,20 @@ use App\Http\Controllers\KaryawanController;
 use App\Http\Controllers\LemburController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [AuthController::class, 'index'])->name('login');
+Route::get('/', function () {
+    try {
+        return app(AuthController::class)->index();
+    } catch (\Throwable $e) {
+        return response(
+            '<h2>Debug Error di Vercel</h2>'
+            . '<p><strong>Pesan:</strong> ' . e($e->getMessage()) . '</p>'
+            . '<p><strong>File:</strong> ' . e($e->getFile()) . ':' . $e->getLine() . '</p>'
+            . '<pre style="white-space:pre-wrap;font-size:12px;">' . e($e->getTraceAsString()) . '</pre>',
+            500
+        );
+    }
+})->name('login');
+
 Route::get('/login', [AuthController::class, 'index']);
 Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
